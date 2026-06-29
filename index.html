@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AANH Beauty Centre — Nails, Lashes &amp; Brows in Tipton</title>
+<meta name="description" content="AANH Beauty Centre, 21 Market Place, Tipton. Gel, acrylic, BIAB, pedicures and nail art, plus lashes and brows. Book by phone or Instagram.">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4F0E8;
+  --soft:#EBE4D8;
+  --ink:#1A1715;
+  --ink-soft:#4A433C;
+  --gold:#B08D4F;
+  --gold-deep:#8A6D38;
+  --line:rgba(26,23,21,.14);
+  --shadow:0 18px 50px -22px rgba(26,23,21,.45);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1180px;margin-inline:auto;padding-inline:26px}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:.4px}
+.eyebrow{
+  font-family:var(--sans);font-weight:400;font-size:.74rem;letter-spacing:.32em;
+  text-transform:uppercase;color:var(--gold-deep);display:inline-flex;align-items:center;gap:.7em;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.section-h{font-size:clamp(2rem,5vw,3.1rem);margin:.3em 0 .15em}
+.lead{font-size:1.04rem;color:var(--ink-soft);max-width:54ch}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 26px;
+  background:rgba(244,240,232,.55);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid transparent;
+  transition:background .4s ease,border-color .4s ease,padding .4s ease;
+}
+.nav.scrolled{
+  background:rgba(244,240,232,.94);
+  border-bottom:1px solid var(--line);
+  padding-top:12px;padding-bottom:12px;
+}
+.nav-logo{display:flex;align-items:center;gap:11px}
+.nav-logo img{height:46px;width:auto;transition:height .4s ease}
+.nav.scrolled .nav-logo img{height:40px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a:not(.call-btn){font-size:.83rem;letter-spacing:.04em;color:var(--ink-soft);transition:color .25s}
+.nav-links a:not(.call-btn):hover{color:var(--gold-deep)}
+.nav-links a.call-btn{
+  font-family:var(--sans);font-weight:400;font-size:.82rem;letter-spacing:.04em;
+  color:var(--cream);background:var(--ink);
+  padding:11px 22px;border-radius:40px;transition:background .3s,transform .3s;
+}
+.nav-links a.call-btn:hover{background:var(--gold-deep);transform:translateY(-1px)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+.burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding-top:172px;padding-bottom:90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,7vw,5.3rem);letter-spacing:.5px}
+.hero h1 em{font-style:italic;color:var(--gold-deep)}
+.hero .lead{margin:26px 0 34px;font-size:1.12rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{
+  font-family:var(--sans);font-weight:400;font-size:.92rem;letter-spacing:.03em;
+  padding:15px 30px;border-radius:44px;cursor:pointer;border:1px solid transparent;
+  transition:transform .3s,background .3s,color .3s,border-color .3s;display:inline-flex;align-items:center;gap:.6em;
+}
+.btn-primary{background:var(--ink);color:var(--cream)}
+.btn-primary:hover{background:var(--gold-deep);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-deep);transform:translateY(-2px)}
+.hero-media{position:relative;height:560px}
+.hero-media img{position:absolute;border-radius:6px;box-shadow:var(--shadow);object-fit:cover}
+.hero-media .m1{width:62%;height:78%;top:0;right:0;z-index:2}
+.hero-media .m2{width:50%;height:56%;bottom:0;left:0;z-index:3;border:6px solid var(--cream)}
+.hero-badge{
+  position:absolute;z-index:4;left:46%;top:6%;
+  background:var(--cream);border:1px solid var(--gold);
+  border-radius:50%;width:118px;height:118px;display:grid;place-content:center;text-align:center;
+  font-family:var(--serif);transform:rotate(-8deg);box-shadow:var(--shadow);
+}
+.hero-badge b{display:block;font-size:1.9rem;color:var(--gold-deep);line-height:1}
+.hero-badge i{font-style:normal;font-family:var(--sans);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-top:4px;display:block}
+
+/* ---------- marquee strip ---------- */
+.strip{background:var(--ink);color:var(--cream);overflow:hidden;padding:14px 0}
+.strip-track{display:flex;gap:0;white-space:nowrap;animation:scroll 28s linear infinite;width:max-content}
+.strip-track span{font-family:var(--serif);font-style:italic;font-size:1.18rem;padding:0 30px;display:inline-flex;align-items:center;gap:30px;color:var(--cream)}
+.strip-track span::after{content:"✦";color:var(--gold);font-style:normal;font-size:.8rem}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- section base ---------- */
+section{position:relative}
+.block{padding-top:96px;padding-bottom:96px}
+.center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.center .lead{margin-left:auto;margin-right:auto}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.about-media{position:relative}
+.about-media img{width:100%;border-radius:6px;box-shadow:var(--shadow);object-fit:cover;aspect-ratio:4/5}
+.about-media .mono{position:absolute;bottom:-26px;right:-18px;width:96px;opacity:.92}
+.stat-row{display:flex;gap:40px;margin-top:30px;flex-wrap:wrap}
+.stat b{font-family:var(--serif);font-size:2.3rem;color:var(--gold-deep);display:block;line-height:1}
+.stat span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* ---------- gallery ---------- */
+.gallery{columns:3;column-gap:18px}
+.gallery figure{break-inside:avoid;margin-bottom:18px;border-radius:6px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.gallery img{width:100%;transition:transform .7s ease}
+.gallery figure:hover img{transform:scale(1.05)}
+.gallery figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:24px 16px 14px;
+  background:linear-gradient(transparent,rgba(26,23,21,.72));
+  color:var(--cream);font-family:var(--serif);font-style:italic;font-size:1.05rem;
+  opacity:0;transform:translateY(8px);transition:.4s;
+}
+.gallery figure:hover figcaption{opacity:1;transform:translateY(0)}
+
+/* ---------- atmosphere band ---------- */
+.band{height:62vh;min-height:420px;background-attachment:fixed;background-size:cover;background-position:center;position:relative;display:grid;place-content:center;text-align:center}
+.band::before{content:"";position:absolute;inset:0;background:rgba(26,23,21,.42)}
+.band-inner{position:relative;z-index:2;color:var(--cream);padding-inline:26px}
+.band-inner h2{font-size:clamp(1.9rem,5vw,3.2rem);color:var(--cream)}
+.band-inner .eyebrow{color:#E6C98C}
+.band-inner .eyebrow::before{background:#E6C98C}
+
+/* ---------- menu ---------- */
+.menu-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.menu-col h3{font-size:1.7rem;display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.menu-col h3 .tag{font-family:var(--sans);font-weight:400;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);border:1px solid var(--gold);border-radius:30px;padding:4px 11px}
+.menu-note{font-size:.92rem;color:var(--ink-soft);margin:10px 0 22px;font-style:italic;font-family:var(--serif);font-size:1.05rem}
+.price-list{list-style:none}
+.price-list li{display:flex;align-items:baseline;gap:12px;padding-top:13px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.price-list li .nm{font-size:1.02rem;color:var(--ink)}
+.price-list li .dots{flex:1;border-bottom:1px dotted var(--line);transform:translateY(-4px)}
+.price-list li .pr{font-family:var(--serif);font-size:1.25rem;color:var(--gold-deep);white-space:nowrap}
+.svc-list{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.svc-list li{border:1px solid var(--line);border-radius:34px;padding:9px 18px;font-size:.9rem;letter-spacing:.02em;background:var(--cream);transition:.3s}
+.svc-list li:hover{border-color:var(--gold);color:var(--gold-deep)}
+.menu-offer{background:var(--ink);color:var(--cream);border-radius:8px;padding:24px 26px;margin-top:6px}
+.menu-offer b{font-family:var(--serif);font-size:1.45rem;color:#E6C98C;display:block;line-height:1.2}
+.menu-offer span{font-size:.9rem;color:rgba(244,240,232,.82)}
+
+/* ---------- offers ---------- */
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
+.offer{border:1px solid var(--line);border-radius:8px;padding:34px 26px;background:var(--soft);text-align:center;transition:.35s}
+.offer:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:var(--shadow)}
+.offer b{font-family:var(--serif);font-size:3rem;color:var(--gold-deep);display:block;line-height:1}
+.offer p{font-size:.95rem;color:var(--ink-soft);margin-top:6px}
+.offer small{display:block;margin-top:14px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep)}
+
+/* ---------- booking / contact ---------- */
+.contact{background:var(--ink);color:var(--cream)}
+.contact .eyebrow{color:#E6C98C}.contact .eyebrow::before{background:#E6C98C}
+.contact h2{color:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.contact-info p{color:rgba(244,240,232,.78);margin-bottom:26px;max-width:42ch}
+.info-row{display:flex;gap:16px;align-items:flex-start;padding-top:16px;padding-bottom:16px;border-bottom:1px solid rgba(244,240,232,.13)}
+.info-row .ic{color:#E6C98C;flex-shrink:0;margin-top:3px}
+.info-row b{font-family:var(--sans);font-weight:400;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(244,240,232,.6);display:block;margin-bottom:3px}
+.info-row a,.info-row span{font-family:var(--serif);font-size:1.3rem;color:var(--cream)}
+.book-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.book-actions .btn-ig{background:#E6C98C;color:var(--ink)}
+.book-actions .btn-ig:hover{background:#fff;transform:translateY(-2px)}
+.book-actions .btn-call-l{background:transparent;color:var(--cream);border:1px solid rgba(244,240,232,.3)}
+.book-actions .btn-call-l:hover{border-color:#E6C98C;color:#E6C98C}
+
+/* form */
+.form-card{background:rgba(244,240,232,.05);border:1px solid rgba(244,240,232,.14);border-radius:10px;padding:34px}
+.form-card h3{color:var(--cream);font-size:1.5rem;margin-bottom:6px}
+.form-card .sub{font-size:.88rem;color:rgba(244,240,232,.6);margin-bottom:22px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,240,232,.6);margin-bottom:7px}
+.field input,.field select,.field textarea{
+  width:100%;background:rgba(244,240,232,.07);border:1px solid rgba(244,240,232,.18);
+  border-radius:6px;padding:13px 15px;color:var(--cream);font-family:var(--sans);font-size:.95rem;font-weight:300;transition:.25s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#E6C98C;background:rgba(244,240,232,.1)}
+.field select option{color:#1A1715}
+.field textarea{resize:vertical;min-height:88px}
+.form-card button{width:100%;background:#E6C98C;color:var(--ink);border:0;border-radius:44px;padding:16px;font-family:var(--sans);font-size:.96rem;letter-spacing:.03em;cursor:pointer;transition:.3s}
+.form-card button:hover{background:#fff}
+.form-msg{display:none;text-align:center;padding:30px 10px}
+.form-msg.show{display:block;animation:fade .5s ease}
+.form-msg .tick{width:60px;height:60px;border-radius:50%;background:#E6C98C;color:var(--ink);display:grid;place-content:center;margin:0 auto 16px;font-size:1.8rem}
+.form-msg h3{color:var(--cream)}
+.form-msg p{color:rgba(244,240,232,.7);font-size:.92rem;margin-top:6px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ---------- footer ---------- */
+.footer{background:#13110F;color:rgba(244,240,232,.6);padding-top:54px;padding-bottom:30px;text-align:center}
+.footer img{height:78px;margin:0 auto 20px;opacity:.95}
+.footer .fnav{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.footer .fnav a{font-size:.85rem;color:rgba(244,240,232,.65);transition:.25s}
+.footer .fnav a:hover{color:#E6C98C}
+.footer .legal{font-size:.76rem;color:rgba(244,240,232,.38);line-height:1.7;border-top:1px solid rgba(244,240,232,.1);padding-top:22px;max-width:640px;margin:0 auto}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-media{height:440px;max-width:520px}
+  .about-grid,.menu-wrap,.contact-grid{grid-template-columns:1fr;gap:44px}
+  .gallery{columns:2}
+  .band{background-attachment:scroll}
+}
+@media(max-width:900px){
+  .nav-links{
+    position:fixed;inset:0 0 0 auto;width:min(78vw,320px);
+    background:var(--cream);flex-direction:column;justify-content:center;gap:30px;
+    transform:translateX(100%);transition:transform .4s cubic-bezier(.5,0,.2,1);box-shadow:var(--shadow);
+  }
+  .nav-links.open{transform:translateX(0)}
+  .nav-links a:not(.call-btn){font-size:1.15rem;font-family:var(--serif)}
+  .burger{display:flex;z-index:101}
+}
+@media(max-width:560px){
+  .block{padding-top:68px;padding-bottom:68px}
+  .hero{padding-top:140px}
+  .gallery{columns:1}
+  .offers{grid-template-columns:1fr}
+  .stat-row{gap:26px}
+  .hero-media{height:380px}
+  .band{min-height:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none;transition:none}
+  .strip-track{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#top" aria-label="AANH Beauty Centre — home">
+    <img src="images/logo.png" alt="AANH Beauty Centre">
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#work">Our Work</a>
+    <a href="#menu">Treatments</a>
+    <a href="#offers">Offers</a>
+    <a class="call-btn" href="tel:01217141468">Call 0121 714 1468</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Tipton · Market Place</span>
+      <h1>Nails &amp; beauty,<br>done <em>beautifully</em>.</h1>
+      <p class="lead">A calm, polished space for gel, acrylic, BIAB and nail art — plus lashes and brows that frame everything. Walk in, sit back, leave glowing.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#menu">View treatments</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/aanhbeautycentre" target="_blank" rel="noopener">Book on Instagram</a>
+      </div>
+    </div>
+    <div class="hero-media reveal">
+      <img class="m1" src="images/nails-floral-french.jpg" alt="White French nails with 3D floral and crystal detail">
+      <img class="m2" src="images/nails-nude-gold.jpg" alt="Nude almond nails with delicate white florals and gold accents">
+      <div class="hero-badge"><b>NEW</b><i>Now Open</i></div>
+    </div>
+  </div>
+</header>
+
+<!-- MARQUEE -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Gel</span><span>Acrylic</span><span>BIAB</span><span>Ombre</span><span>French</span><span>Nail Art</span><span>Pedicure</span><span>Lash Lift</span><span>Brow Lamination</span>
+    <span>Gel</span><span>Acrylic</span><span>BIAB</span><span>Ombre</span><span>French</span><span>Nail Art</span><span>Pedicure</span><span>Lash Lift</span><span>Brow Lamination</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="block" id="about">
+  <div class="wrap about-grid">
+    <div class="about-media reveal">
+      <img src="images/interior-wide.jpg" alt="Inside AANH Beauty Centre — chandeliers, polish wall and manicure stations">
+      <img class="mono" src="images/logo.png" alt="" aria-hidden="true" style="width:96px;background:var(--cream);padding:10px;border-radius:8px;box-shadow:var(--shadow)">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Welcome to AANH</span>
+      <h2 class="section-h">A little luxury,<br>on Market Place.</h2>
+      <p class="lead">We opened our doors in Tipton to bring something more considered to nails and beauty — a bright, spotless studio with a full polish wall, proper pedicure thrones and technicians who care about the details. Whether it's a fresh set, an infill or a quick brow tidy, you're in good hands.</p>
+      <div class="stat-row">
+        <div class="stat"><b>20+</b><span>Treatments</span></div>
+        <div class="stat"><b>7</b><span>Days a week*</span></div>
+        <div class="stat"><b>★★★★★</b><span>The finish</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="block" id="work" style="padding-top:0">
+  <div class="wrap center reveal" style="margin-bottom:46px">
+    <span class="eyebrow">Our Work</span>
+    <h2 class="section-h">The work speaks first</h2>
+    <p class="lead">A glimpse of recent sets and finishes from the studio. Tag us when you wear yours.</p>
+  </div>
+  <div class="wrap">
+    <div class="gallery">
+      <figure class="reveal"><img src="images/nails-cherry-almond.jpg" alt="Almond nails with cherry and floral French tips"><figcaption>Cherry French · almond</figcaption></figure>
+      <figure class="reveal"><img src="images/nails-nude-gold.jpg" alt="Nude nails with white florals and gold detail"><figcaption>Nude florals · gold leaf</figcaption></figure>
+      <figure class="reveal"><img src="images/pedi-taupe.jpg" alt="Taupe pedicure with rhinestone and heart detail"><figcaption>Taupe pedi · crystal line</figcaption></figure>
+      <figure class="reveal"><img src="images/nails-floral-french.jpg" alt="White French coffin nails with 3D flowers and crystals"><figcaption>3D floral · coffin</figcaption></figure>
+      <figure class="reveal"><img src="images/pedi-nude.jpg" alt="Glossy nude pedicure"><figcaption>Clean nude · pedicure</figcaption></figure>
+      <figure class="reveal"><img src="images/lash-brow.jpg" alt="Lash lift and brow lamination close-up"><figcaption>Lash lift · brow lam</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE BAND -->
+<section class="band" style="background-image:url('images/interior-pedi.jpg')">
+  <div class="band-inner reveal">
+    <span class="eyebrow">The Studio</span>
+    <h2>Sink into the pedicure thrones</h2>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="block" id="menu">
+  <div class="wrap center reveal" style="margin-bottom:50px">
+    <span class="eyebrow">Treatments</span>
+    <h2 class="section-h">Our menu</h2>
+    <p class="lead">Lash &amp; brow pricing is listed below. Full nail pricing is confirmed in salon when you book — ask us for the current list.</p>
+  </div>
+  <div class="wrap menu-wrap">
+    <!-- NAILS: service list, no price column (pending) -->
+    <div class="menu-col reveal">
+      <h3>Nails <span class="tag">In-salon pricing</span></h3>
+      <p class="menu-note">Hands &amp; feet — from a natural overlay to a full custom art set.</p>
+      <ul class="svc-list">
+        <li>Gel Colour</li><li>Acrylic</li><li>BIAB</li><li>Infills</li>
+        <li>Manicure</li><li>Pedicure</li><li>French</li><li>Ombre</li><li>Nail Art</li>
+      </ul>
+      <div class="menu-offer">
+        <b>20% off all nail services</b>
+        <span>Grand opening offer · 2 Feb – 2 Mar 2026. Bring a friend for an extra 10% off your total nails bill.</span>
+      </div>
+    </div>
+    <!-- LASHES & BROWS: real prices -->
+    <div class="menu-col reveal">
+      <h3>Lashes &amp; Brows <span class="tag">Price list</span></h3>
+      <p class="menu-note">Define, lift and frame — quick to book, big difference.</p>
+      <ul class="price-list">
+        <li><span class="nm">Combo: Henna Brow &amp; Lash Extensions</span><span class="dots"></span><span class="pr">£20</span></li>
+        <li><span class="nm">Lash Lift &amp; Tint</span><span class="dots"></span><span class="pr">£15</span></li>
+        <li><span class="nm">Eyelash Extensions</span><span class="dots"></span><span class="pr">£15</span></li>
+        <li><span class="nm">Brow Lamination</span><span class="dots"></span><span class="pr">£15</span></li>
+        <li><span class="nm">Eyebrow Wax</span><span class="dots"></span><span class="pr">£5</span></li>
+        <li><span class="nm">Eyebrow Tint</span><span class="dots"></span><span class="pr">£5</span></li>
+      </ul>
+      <div class="menu-offer" style="background:var(--soft);color:var(--ink)">
+        <b style="color:var(--gold-deep)">50% off all beauty treatments</b>
+        <span style="color:var(--ink-soft)">Grand opening offer · 2 Feb – 2 Mar 2026.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section class="block" id="offers" style="background:var(--soft)">
+  <div class="wrap center reveal" style="margin-bottom:18px">
+    <span class="eyebrow">Special Offers</span>
+    <h2 class="section-h">A warm welcome</h2>
+    <p class="lead">On now at the studio. Just mention the offer when you arrive or book.</p>
+  </div>
+  <div class="wrap offers">
+    <div class="offer reveal"><b>50%</b><p>off all beauty treatments</p><small>Grand opening</small></div>
+    <div class="offer reveal"><b>20%</b><p>off when you book 2+ services</p><small>Always on</small></div>
+    <div class="offer reveal"><b>10%</b><p>off for new customers</p><small>First visit</small></div>
+  </div>
+</section>
+
+<!-- CONTACT / BOOK -->
+<section class="block contact" id="book">
+  <div class="wrap contact-grid">
+    <div class="contact-info reveal">
+      <span class="eyebrow">Book your visit</span>
+      <h2 class="section-h">Come and see us</h2>
+      <p>The quickest way to book is a quick call or a DM on Instagram. Prefer to leave the details with us? Drop them in the form and we'll come back to you.</p>
+      <div class="info-row"><span class="ic">📍</span><div><b>Find us</b><span>21 Market Place, Tipton DY4 7EL</span></div></div>
+      <div class="info-row"><span class="ic">☎</span><div><b>Call</b><a href="tel:01217141468">0121 714 1468</a></div></div>
+      <div class="info-row"><span class="ic">✦</span><div><b>Instagram</b><a href="https://www.instagram.com/aanhbeautycentre" target="_blank" rel="noopener">@aanhbeautycentre</a></div></div>
+      <div class="book-actions">
+        <a class="btn btn-ig" href="https://www.instagram.com/aanhbeautycentre" target="_blank" rel="noopener">Message on Instagram</a>
+        <a class="btn btn-call-l" href="tel:01217141468">Call the studio</a>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="form-card">
+        <div id="formInner">
+          <h3>Request an appointment</h3>
+          <p class="sub">Tell us what you're after and your preferred time — we'll confirm by phone or DM.</p>
+          <div class="field"><label for="nm">Name</label><input id="nm" type="text" placeholder="Your name"></div>
+          <div class="field"><label for="ph">Phone or Instagram</label><input id="ph" type="text" placeholder="So we can reach you"></div>
+          <div class="field"><label for="sv">Treatment</label>
+            <select id="sv">
+              <option value="">Select a treatment…</option>
+              <option>Nails — Gel / BIAB / Acrylic</option>
+              <option>Nails — Infills</option>
+              <option>Nails — Nail Art / Ombre / French</option>
+              <option>Manicure</option>
+              <option>Pedicure</option>
+              <option>Lash Lift &amp; Tint</option>
+              <option>Lash Extensions</option>
+              <option>Brow Lamination</option>
+              <option>Brow Wax / Tint</option>
+              <option>Combo — Henna Brow &amp; Lashes</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field"><label for="ms">Preferred day / time</label><textarea id="ms" placeholder="e.g. Saturday afternoon, or any weekday morning"></textarea></div>
+          <button id="submitBtn">Send request</button>
+        </div>
+        <div class="form-msg" id="formMsg">
+          <div class="tick">✓</div>
+          <h3>Request sent</h3>
+          <p>Thank you — we'll be in touch shortly to confirm your appointment. For anything urgent, call 0121 714 1468.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <img src="images/logo-light.png" alt="AANH Beauty Centre">
+    <div class="fnav">
+      <a href="#about">About</a><a href="#work">Our Work</a><a href="#menu">Treatments</a><a href="#offers">Offers</a><a href="#book">Book</a>
+    </div>
+    <p class="legal">
+      AANH Beauty Centre · 21 Market Place, Tipton DY4 7EL · 0121 714 1468 · <a href="https://www.instagram.com/aanhbeautycentre" target="_blank" rel="noopener" style="color:#E6C98C">@aanhbeautycentre</a><br>
+      *Opening hours vary — please call to confirm. Grand opening offers valid 2 Feb – 2 Mar 2026.
+    </p>
+  </div>
+</footer>
+
+<script>
+// nav scroll state
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+// burger
+const burger=document.getElementById('burger'),links=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');links.classList.toggle('open')});
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');links.classList.remove('open')}));
+// reveal
+const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// form (placeholder webhook — shows success without it wired)
+const ZAP_WEBHOOK_URL=""; // <-- paste Zapier catch-hook URL here to receive enquiries
+document.getElementById('submitBtn').addEventListener('click',async()=>{
+  const payload={
+    name:document.getElementById('nm').value,
+    contact:document.getElementById('ph').value,
+    treatment:document.getElementById('sv').value,
+    preferred:document.getElementById('ms').value,
+    submitted:new Date().toISOString()
+  };
+  if(ZAP_WEBHOOK_URL){
+    try{await fetch(ZAP_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});}
+    catch(e){/* silent: still show success in demo */}
+  }
+  document.getElementById('formInner').style.display='none';
+  document.getElementById('formMsg').classList.add('show');
+});
+</script>
+</body>
+</html>
